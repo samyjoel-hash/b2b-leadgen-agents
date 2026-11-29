@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead CRM</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Lead CRM</h1>
+  <nav>
+    <button data-view="pipeline" class="on">Pipeline</button>
+    <button data-view="list">Leads</button>
+    <button data-view="send">To send</button>
+    <button data-view="campaigns">Campaigns</button>
+    <button data-view="activity">Activity</button>
+  </nav>
+  <span id="state" class="muted"></span>
+  <button id="toggle" class="ghost"></button>
+</header>
+<section id="kpis"></section>
+<main id="view"></main>
+<aside id="drawer" hidden>
+  <button id="close" class="ghost">Close</button>
+  <div id="detail"></div>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>

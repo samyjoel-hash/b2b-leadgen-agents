@@ -1,0 +1,24 @@
+[Unit]
+Description=B2B lead generation agents (pipeline + Telegram + CRM)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=leadgen
+WorkingDirectory=/opt/leadgen
+EnvironmentFile=/etc/leadgen.env
+Environment=PYTHONUNBUFFERED=1
+Environment=LEADGEN_DB=/var/lib/leadgen/leadgen.db
+ExecStart=/opt/leadgen/venv/bin/python -m leadgen run
+Restart=always
+RestartSec=5
+StateDirectory=leadgen
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/leadgen
+
+[Install]
+WantedBy=multi-user.target

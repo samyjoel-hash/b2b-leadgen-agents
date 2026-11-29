@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "b2b-leadgen-agents"
+version = "0.1.0"
+description = "A team of Claude agents that find companies with urgent needs, identify decision-makers and run personalised outreach with follow-ups."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["anthropic>=1.0"]
+
+[project.scripts]
+leadgen = "leadgen.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["leadgen*"]
+
+[tool.setuptools.package-data]
+"leadgen.crm" = ["static/*"]
